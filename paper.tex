@@ -1,0 +1,138 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Asian exercise boundaries]{Reversal of American Asian exercise boundaries under fast averaging}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{American Asian option, floating strike, exercise boundary, exponential weighting, optimal stopping}
+\begin{document}
+\begin{abstract}
+At an interior date the exercise ratio of an exponentially weighted American Asian call can exceed both the arithmetic and the geometric exercise ratios. With volatility $\sqrt\kappa$ and averaging rate $1/\kappa$, the logarithms of the latter two boundaries are $O(\kappa)$, whereas the first divided by $\kappa$ tends to infinity. A first passage rule for the rescaled spread gives the strict comparison.
+\end{abstract}
+\maketitle
+\section{The three exercise regions}
+A stock has risk-neutral dynamics $\dd S/S=(r-q)\dd t+\sigma\dd W$.
+At any time $t$ before or at $T$ the holder can take $(S_t-A_t)^+$.
+We compare the arithmetic mean $A^a$, the exponential of the mean log price $A^g$, and the weighted arithmetic mean $A^w$ with weights proportional to $e^{-\lambda(t-v)}$ at $0\le v\le t$.
+Write $\rho_i(T-t)$ for the lower endpoint of the upper exercise interval in $S_t/A_t^i$.
+Conjecture 1 of \cite{ST} orders these endpoints as $\rho_w<\rho_a<\rho_g$.
+
+\begin{theorem}\label{main}
+Let $r=1$, $q=2$, $t=1$, $T=2$, $\sigma=\sqrt{\kappa}$ and $\lambda=\kappa^{-1}$. Then
+\[
+ \lim_{\kappa\downarrow0}\frac{\log\rho_w(1)}\kappa=\infty,\qquad
+ \limsup_{\kappa\downarrow0}\frac{\log\rho_g(1)}\kappa\le64,\qquad
+ \rho_a(1)\le\rho_g(1).
+\]
+In particular, for all sufficiently small positive $\kappa$, at $S/A=e^{100\kappa}$ immediate exercise is optimal for the two ordinary averages and strictly suboptimal for the weighted one.
+\end{theorem}
+
+Use the reinvested stock as numeraire. From a fixed $t>0$ the density at elapsed time $s$ is $e^{(q-r)s}S_{t+s}/S_t$. Thus with $\mu=q-r-\sigma^2/2$ the price relative to current stock is
+\begin{equation}\label{value}
+ U_i(t,z)=\sup_{\eta\le T-t}\E^S[e^{-q\eta}g(Z^i_\eta)],\quad
+ Z^i_s=\log(S_{t+s}/A^i_{t+s}),\quad g(z)=(1-e^{-z})^+ ,
+\end{equation}
+where $Z^i_0=z$, $\eta$ ranges over stopping times and $\log(S_{t+s}/S_t)=-\mu s+\sigma B_s$ for a Brownian motion $B$ under the stock measure. Bounded stopping preserves the change of numeraire.
+
+At fixed future stock path the ratio $A_{t+s}/S_{t+s}$ is affine in $y=e^{-z}$ for both arithmetic rules, and a positive multiple of $y^{t/(t+s)}$ for the geometric rule. Thus the value is convex in $y>0$ and bounded by 1. It extends continuously to 1 in value at $y=0$ by immediate exercise. On $[0,1]$ the difference from $1-y$ is convex, nonnegative and zero at zero. Its zero set is a closed initial interval. Jensen's inequality, treating the old average as one observation of mass $t$, gives $U_a\le U_g$ and hence $\rho_a\le\rho_g$.
+
+\section{A time-uniform exercise bound}
+\begin{lemma}\label{bound}
+If $\mu>0$, $\eps=\sigma^2/\mu$ and $64\eps\le\log(4/3)$, then $\rho_g(T-t)\le e^{64\eps}$ for all $0<t<T$.
+\end{lemma}
+\begin{proof}
+Starting at $z=0$,
+\[
+ Z^g_s=-\mu\left(s-\frac{s^2}{2(t+s)}\right)
+ +\sigma\left(B_s-\frac1{t+s}\int_0^s B_u\dd u\right)
+ \le -\mu s/2+2\sigma\sup_{u\le s}|B_u|.
+\]
+Since $g(z)\le z^+$, $U_g(t,0)$ is bounded by the sum of the expected suprema over $u\ge0$ of $\pm2\sigma B_u-\mu u/2$. Each has tail $\exp(-x/(4\eps))$ for $x\ge0$, by exponential martingale stopping. Hence $U_g(t,0)\le8\eps$ independently of the start time.
+
+On $z\ge0$ put $b=64\eps$, $K=8\eps/b^2$ and $F(z)=1-e^{-z}+K(b-z)_+^2$. Then $F(0)=8\eps$ and $F\ge g$. The drift of $Z^g_s$ is $-\mu-Z^g_s/(t+s)$. For $0<z<b$, $F'\ge3/4-2Kb=1/2$ and $F''\le2K$, so the discounted drift of $F$ has sign bounded above by that of $-\mu/2+\sigma^2K<0$. Beyond $b$, $F'>0$ and $F''<0$. The derivative matches at $b$. It\^o's formula and boundedness therefore give a discounted supermartingale up to the first hit of zero or expiry. At that hit any further rule has conditional value at most $F(0)$ by the strong Markov property and the uniform estimate. Optional sampling gives $U_g\le F$, with equality to $g$ for $z\ge b$.
+\end{proof}
+
+\section{Waiting with a fast average}
+\begin{proof}[Proof of Theorem \ref{main}]
+The ordinary bounds follow from Lemma \ref{bound} with $\mu=1-\kappa/2$. The weighted ratio $Y_s=A^w_{1+s}/S_{1+s}$ satisfies
+\[
+ \dd Y_s=\{w(1+s)(1-Y_s)+Y_s\}\dd s-\sqrt\kappa Y_s\dd B_s,\qquad
+ w(v)=\lambda/(1-e^{-\lambda v}).
+\]
+For completeness its exercise interval has positive length in $y$. Indeed $Y$ dominates the geometric Brownian motion with the same starting value and noise and drift $-w(1)Y$, by the integrating factor formula. For that lower process the discounted put has a majorant equal to $1-y$ on $y\le a$ and $(1-a)(y/a)^{-p}$ above $a$, where
+\[
+ \kappa p(p+1)/2+w(1)p=q,\quad p>0,\quad a=p/(1+p).
+\]
+It is convex and continuously differentiable. Its discounted drift is zero above $a$ and nonpositive below since $w(1)p\le q$. This proves immediate exercise for $Y_0\le a$ as well.
+
+Fix $M>0$ and start at $Y_0=e^{-M\kappa}$. With $X^\kappa_u=(1-Y_{\kappa u})/\kappa$ and $\widetilde B_u=B_{\kappa u}/\sqrt\kappa$ we get
+\[
+ \dd X^\kappa_u=(-1+a_\kappa(u)X^\kappa_u)\dd u+
+ (1-\kappa X^\kappa_u)\dd\widetilde B_u,\qquad
+ a_\kappa(u)=\kappa-(1-e^{-1/\kappa-u})^{-1}.
+\]
+On each fixed $[0,L]$ couple this with $\dd X_u=-(1+X_u)\dd u+\dd\widetilde B_u$, $X_0=M$. For $\kappa\le1/4$, $|a_\kappa|\le2$ and $|a_\kappa+1|\le2\kappa$. The initial difference is at most $\kappa M^2/2$. In particular
+\[
+ \E^S\sup_{u\le L}|X^\kappa_u-X_u|^2\le C_L\kappa^2,\qquad
+ C_L=\big\{5M^4/4+(20L+20)L[2(M+2)^2+32L]\big\}e^{(20L+20)L}.
+\]
+Indeed the explicit solution and integration by parts bound $\sup|X|$ by $M+2+2\sup|\widetilde B|$. Write the difference as the initial error plus the integrals of $a_\kappa(X^\kappa-X)$ and $(a_\kappa+1)X$ and the stochastic integrals of $-\kappa(X^\kappa-X)$ and $-\kappa X$. Squaring with factor five, applying Cauchy--Schwarz and Doob's inequality, then Gronwall's inequality gives the stated bound.
+
+The scale density of $X$ is $e^{(x+1)^2}$. The upper exit probability from $(-R,2M+2)$ tends to one as $R\to\infty$, so the upper level is reached almost surely. Choose the first positive integer $L$ for which the probability of reaching it by $L$ exceeds $0.9$. For
+\[
+ 0<\kappa<\min\{1/1024,1/(10L),(20C_L)^{-1/2}\},
+\]
+$X^\kappa$ reaches $2M+1$ by $L$ with probability greater than $0.85$. Stop at this first hit capped at $L$, converting to elapsed time by multiplication by $\kappa$. This is a feasible rule in \eqref{value} and yields
+\[
+ U_w(1,M\kappa)\ge0.85 e^{-2\kappa L}\kappa(2M+1)>M\kappa\ge g(M\kappa).
+\]
+Thus $\log\rho_w(1)>M\kappa$ for every fixed $M$ and sufficiently small $\kappa$. With $M=100$ the same range ensures $64\eps<100\kappa$ and the hypothesis of Lemma \ref{bound}.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{ST} D.~\v Sev\v covi\v c and M.~Tak\'a\v c, \emph{Sensitivity analysis of the early exercise boundary for American style of Asian options}, \href{https://arxiv.org/abs/1101.3071v1}{arXiv:1101.3071v1}, Conjecture 1.
+\end{thebibliography}
+\end{document}
